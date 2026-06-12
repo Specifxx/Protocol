@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A0F1E" />
+<title>Partner with Protocol — for retailers</title>
+<meta name="description" content="Protocol sends high-intent repeat buyers to Australia's supplement retailers through automated restock flows." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-page="partners" data-nav="solid">
+
+<div id="site-nav"></div>
+
+<main>
+  <div class="page-head container">
+    <span class="eyebrow"><span class="dot"></span>For retailers</span>
+    <h1>The restock channel for<br>Australia's <span class="accent">supplement buyers</span></h1>
+    <p>Protocol tracks what serious supplement users take and when they'll run out — then routes the reorder to a partner store. That's the whole pitch.</p>
+  </div>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="pitch-quote reveal">
+        <p>"We send high-intent repeat buyers to you. Partner with Protocol and you get visibility in automated restock flows — at the exact moment the customer needs to buy."</p>
+        <div class="pq-sub">Not browsers. Not coupon hunters. People whose creatine runs out on Thursday.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why it converts -->
+  <section class="section tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">Why restock traffic converts</h2>
+        <p class="section-sub">Every referral arrives knowing the product, the size, and that they need it this week.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card reveal d1"><div class="step-ico">🎯</div><h3>High intent, zero discovery cost</h3><p>Users have already chosen the product. Protocol just routes the purchase — your listing appears when supply runs low.</p></div>
+        <div class="step-card reveal d2"><div class="step-ico">🔁</div><h3>Repeat by design</h3><p>Supplements run out on a schedule. One captured customer is a recurring order every 4–8 weeks, automatically.</p></div>
+        <div class="step-card reveal d3"><div class="step-ico">📦</div><h3>Bigger baskets</h3><p>Our smart restock engine bundles items to clear your free-shipping threshold — actively pushing order values up.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The model -->
+  <section class="section tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">The flywheel, in numbers</h2>
+        <p class="section-sub">An illustrative mid-stage scenario for the Australian market.</p>
+      </div>
+      <div class="model-grid reveal d1">
+        <div class="model-card"><div class="mv">10,000</div><div class="ml">active users tracking their stacks</div></div>
+        <div class="model-card"><div class="mv">20%</div><div class="ml">reorder through Protocol monthly</div></div>
+        <div class="model-card"><div class="mv">2,000</div><div class="ml">monthly orders routed to partners</div></div>
+        <div class="model-card"><div class="mv">$160k</div><div class="ml">monthly GMV at $80 avg. order</div></div>
+      </div>
+      <p class="center muted mt-3" style="font-size:14px">Partner commissions are negotiated per store (typically 5–15% depending on margin). Visibility in restock flows is reserved for verified partners.</p>
+    </div>
+  </section>
+
+  <!-- How partnership works -->
+  <section class="section tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">How partnership works</h2>
+      </div>
+      <div class="steps">
+        <div class="step-card reveal d1"><div class="step-num">01</div><h3>Connect your catalogue</h3><p>We ingest your product feed — SKUs, pack sizes, live pricing and shipping thresholds.</p></div>
+        <div class="step-card reveal d2"><div class="step-num">02</div><h3>Appear in restock flows</h3><p>Your prices are compared live whenever a tracked supplement runs low. Win on price, win the order.</p></div>
+        <div class="step-card reveal d3"><div class="step-num">03</div><h3>Own the repeat purchase</h3><p>Orders land in your existing checkout. You fulfil; we keep routing the customer back every cycle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current partners -->
+  <section class="partners reveal">
+    <div class="container"><h3>Stores already in the Protocol comparison engine</h3></div>
+    <div class="logo-scroller"><div class="logo-track" id="logoTrack"></div></div>
+  </section>
+
+  <section class="section" style="padding-top:64px">
+    <div class="final-cta reveal">
+      <h2>Get into the <span class="accent">restock flow.</span></h2>
+      <p>We're onboarding a limited set of Australian retail partners for the 2025 beta.</p>
+      <a href="/contact" class="btn btn-primary btn-lg">Talk to the team →</a>
+      <div class="final-note">partners@protocol.health</div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/common.js"></script>
+<script>
+  // Partner logo scroller (reference data from API)
+  (function () {
+    window.Protocol.onReady(async function () {
+      try {
+        const boot = await window.Protocol.api('/api/bootstrap');
+        const tiles = boot.retailers.map(function (r) {
+          return '<div class="logo-tile"><div class="logo-mark">' + r.mark + '</div><div class="logo-name">' + r.name + '<small>Verified partner</small></div></div>';
+        }).join('');
+        document.getElementById('logoTrack').innerHTML = tiles + tiles;
+      } catch (e) { /* non-critical */ }
+    });
+  })();
+</script>
+</body>
+</html>

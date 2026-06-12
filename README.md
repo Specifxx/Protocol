@@ -72,30 +72,46 @@ public/
 ## The app, briefly
 
 - **Live tracker** — each supplement shows days-of-supply remaining as a colour-coded
-  progress bar (healthy / low / critical), a live ticking countdown to the next dose,
-  and a reorder button. Supply is computed server-side from pack size and dose.
-- **Best-price reorder** — opens a comparison across all six partner retailers, sorted
-  cheapest-first, and records the order. Reordering tops the supply back to 100%.
+  progress bar (healthy / low / critical), a predicted run-out **date** ("Runs out
+  ~28 Jun"), a ticking countdown to the next dose, and a restock button. Supply is
+  computed server-side from pack size, dose, and schedule.
+- **Serving frequency** — every item can be set to *Daily*, *Training days* (~4/wk)
+  or *3× per week*; the supply maths, run-out dates and monthly costs all adjust.
+- **Smart restock engine** — quotes the **delivered** price (item + shipping) across
+  all six partner retailers, sorted cheapest-first. If another tracked item is also
+  running low, it suggests bundling: *"Store B is cheaper if you add one more item
+  for free shipping — save $12.25."* One tap restocks both.
+- **Approve vs auto-restock** — by default you approve every reorder. Flip the
+  dashboard toggle and Protocol reorders automatically (at the best delivered price)
+  whenever anything drops below the alert threshold.
 - **Supplement repository** — searchable, filterable catalogue sourced from partner
-  stores. Tap to add to your protocol; it persists to your account.
-- **Expert library** — one-tap "stacks" that add several supplements at once.
+  stores, with cheapest-per-serve pricing. Tap to add; it persists to your account.
+- **The Library** — 8 goal-based **templates** (Strength Athlete, Student Sleep
+  Stack, Budget Lifter, Vegan Essentials, Tested Athlete…) filterable by goal, plus
+  6 expert stacks. Templates carry coach attribution and a min–max monthly cost
+  range across stores, and apply their serving schedules when added.
 - **Accounts & plans** — register/login with scrypt-hashed passwords and signed-cookie
   sessions; Free / Pro / Coach plans.
+- **Partners page** (`/partners`) — the retailer pitch: high-intent restock traffic,
+  the flywheel model, and how catalogue integration works.
 
 ## API (quick reference)
 
 | Method | Endpoint | Purpose |
 |--------|----------|---------|
-| `GET`  | `/api/bootstrap` | Session + reference data (retailers, categories, coaches) |
-| `GET`  | `/api/supplements?q=&category=` | Catalogue with cheapest price |
-| `GET`  | `/api/library` | Expert protocols |
+| `GET`  | `/api/bootstrap` | Session + reference data (retailers, categories, goals, frequencies, coaches) |
+| `GET`  | `/api/supplements?q=&category=` | Catalogue with cheapest + per-serve price |
+| `GET`  | `/api/library` | Templates + expert stacks with cost ranges |
 | `GET`  | `/api/coaches` | Coaches |
 | `POST` | `/api/auth/signup` · `/login` · `/demo` · `/logout` | Auth |
-| `GET`  | `/api/protocol` | Current user's tracked stack (auth) |
-| `POST` | `/api/protocol/add` · `/add-stack` | Add supplement / stack (auth) |
-| `POST` | `/api/protocol/:id/reorder` | Reorder + top up supply (auth) |
+| `GET`  | `/api/protocol` | Tracked stack with run-out dates (auth; triggers auto-restock) |
+| `POST` | `/api/protocol/add` · `/add-stack` | Add supplement / template (auth) |
+| `GET`  | `/api/protocol/:id/quote` | Delivered prices + bundle suggestion (auth) |
+| `POST` | `/api/protocol/:id/reorder` | Place reorder, optionally bundled (auth) |
+| `POST` | `/api/protocol/:id/frequency` | Change serving schedule (auth) |
+| `POST` | `/api/settings` | Approve-before-buying vs auto-restock (auth) |
 | `DELETE` | `/api/protocol/:id` | Remove from protocol (auth) |
-| `GET`  | `/api/orders` | Reorder history (auth) |
+| `GET`  | `/api/orders` | Reorder history, auto orders flagged (auth) |
 | `POST` | `/api/contact` | Store a contact message |
 
 ---

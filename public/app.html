@@ -25,7 +25,11 @@
           <h1 style="font-size:clamp(28px,4vw,40px);margin:14px 0 6px" id="welcomeTitle">Your Protocol</h1>
           <p class="muted" id="welcomeSub">Auto-tracking your stack in real time.</p>
         </div>
-        <div class="nav-cta" style="gap:10px">
+        <div class="nav-cta" style="gap:10px;flex-wrap:wrap">
+          <div class="restock-toggle">
+            <div class="rt-text"><b>Auto-restock</b><span id="restockHint">You approve every reorder</span></div>
+            <label class="switch"><input type="checkbox" id="restockSwitch" /><span class="track"></span><span class="thumb"></span></label>
+          </div>
           <a href="/supplements" class="btn btn-subtle btn-sm">+ Add supplements</a>
           <button class="btn btn-ghost btn-sm" id="resetDemoBtn" style="display:none">↺ Reset demo</button>
         </div>
@@ -75,6 +79,7 @@
     <div class="modal-head"><h3 id="modalTitle">Reorder</h3><button class="modal-close" id="modalClose" aria-label="Close">×</button></div>
     <p class="modal-sub" id="modalSub"></p>
     <div class="price-list" id="modalPriceList"></div>
+    <div id="bundleTip"></div>
     <button class="btn btn-primary btn-block" id="modalConfirm">Confirm reorder</button>
   </div>
 </div>

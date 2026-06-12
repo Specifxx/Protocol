@@ -68,7 +68,11 @@
               '<div class="supp-bar"><i class="' + (cls === 'ok' ? '' : cls) + '" style="width:' + pctWidth + '%"></i></div>' +
               '<div class="supp-daysleft ' + cls + '">' + d + ' days left</div>' +
             '</div>' +
-            '<div class="supp-next">⏱ Next dose in <b data-next>—</b></div>' +
+            '<div class="supp-next">' +
+              '<span class="supp-runout">📅 Runs out ~<b>' + new Date(Date.now() + d * 86400000).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) + '</b></span>' +
+              '<span style="margin:0 4px;color:var(--line-strong)">·</span>' +
+              '⏱ Next dose in <b data-next>—</b>' +
+            '</div>' +
           '</div>' +
           '<div class="supp-right">' +
             '<div class="supp-price">from <b>' + P.fmt(s.cheapest.price) + '</b></div>' +
@@ -196,7 +200,7 @@
           '<div class="db-card-top"><div class="db-ico">' + s.icon + '</div><div><h4>' + P.esc(s.name) + '</h4><div class="db-brand">' + P.esc(s.brand) + '</div></div></div>' +
           '<div class="db-meta"><span>' + s.category + '</span><span>' + P.esc(s.serving) + '</span><span>' + s.servings + ' servings</span></div>' +
           '<div class="db-price-row">' +
-            '<div class="db-price"><div class="from">from</div><div class="amt">' + P.fmt(s.cheapest.price) + '</div><div class="ret">' + P.esc(s.cheapest.name) + '</div></div>' +
+            '<div class="db-price"><div class="from">from</div><div class="amt">' + P.fmt(s.cheapest.price) + '</div><div class="ret">' + P.esc(s.cheapest.name) + ' · ' + P.fmt(s.perServe) + '/serve</div></div>' +
             '<button class="db-add' + (inProto ? ' in-protocol' : '') + '" data-add="' + s.id + '">' + (inProto ? '✓ In protocol' : 'Add to protocol +') + '</button>' +
           '</div>' +
         '</div>'
@@ -212,12 +216,15 @@
     if (!grid) return;
     grid.innerHTML = '';
     LIBRARY.slice(0, 3).forEach((p, i) => {
+      const range = p.costRange.min === p.costRange.max
+        ? '~<b>$' + p.costRange.min + '</b>/mo'
+        : '<b>$' + p.costRange.min + '–$' + p.costRange.max + '</b>/mo';
       const card = P.el(
         '<div class="lib-card reveal d' + ((i % 3) + 1) + '">' +
           '<div class="lib-top"><h3>' + P.esc(p.name) + '</h3><span class="goal-tag goal-' + p.goal + '">' + p.tag + '</span></div>' +
           '<div class="lib-supps">' + p.supps.map((s) => '<div class="lib-supp"><span class="b">' + s.icon + '</span>' + P.esc(s.name) + '</div>').join('') + '</div>' +
           '<p class="lib-desc">' + P.esc(p.desc) + '</p>' +
-          '<div class="lib-foot"><div class="lib-cost">~<b>$' + p.monthly + '</b>/mo</div><button class="lib-add" data-stack="' + p.id + '">Add to my protocol →</button></div>' +
+          '<div class="lib-foot"><div class="lib-cost">' + range + '</div><button class="lib-add" data-stack="' + p.id + '">Add to my protocol →</button></div>' +
         '</div>'
       );
       grid.appendChild(card);

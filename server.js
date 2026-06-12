@@ -43,6 +43,7 @@ const PAGES = {
   '/supplements': 'supplements.html',
   '/coaches': 'coaches.html',
   '/pricing': 'pricing.html',
+  '/partners': 'partners.html',
   '/about': 'about.html',
   '/contact': 'contact.html'
 };

@@ -48,6 +48,7 @@ function enrichSupplement(s) {
   return {
     id: s.id, name: s.name, brand: s.brand, icon: s.icon, category: s.category,
     serving: s.serving, servings: s.servings, daily: s.daily,
+    perServe: +(cheapest.price / s.servings).toFixed(2),
     cheapest, prices
   };
 }
@@ -56,15 +57,20 @@ function enrichSupplement(s) {
 function enrichProtocolItem(item) {
   const s = store.getSupplement(item.suppId);
   if (!s) return null;
-  const daysPerPack = s.servings / s.daily;
-  const daysLeft = Math.max(0, Math.round(daysPerPack * item.pct));
+  const perDay = store.effectiveDaily(s, item.frequency);
+  const daysPerPack = perDay > 0 ? s.servings / perDay : Infinity;
+  const daysLeft = store.daysLeftFor(item);
   const cheapest = store.cheapestRetailer(s);
   const monthlyCost = +(cheapest.price * (30 / daysPerPack)).toFixed(2);
   const status = daysLeft <= 3 ? 'critical' : (daysLeft < 7 ? 'low' : 'ok');
   return {
     suppId: s.id, name: s.name, brand: s.brand, icon: s.icon, category: s.category,
     serving: s.serving, servings: s.servings, daily: s.daily,
+    frequency: item.frequency,
+    frequencyLabel: store.freqLabel(item.frequency),
     pct: item.pct, daysLeft, status, monthlyCost,
+    runOutAt: Date.now() + daysLeft * 86400 * 1000,
+    perServe: +(cheapest.price / s.servings).toFixed(2),
     cheapest, addedAt: item.addedAt, updatedAt: item.updatedAt
   };
 }
@@ -76,9 +82,24 @@ function protocolSummary(userId) {
   return { items, count: items.length, lowCount, monthlySpend };
 }
 
+function enrichLibraryEntry(p, inProtocol) {
+  const supps = p.supps.map((id) => {
+    const s = store.getSupplement(id);
+    return s ? { id: s.id, name: s.name, icon: s.icon, frequency: (p.freq && p.freq[id]) || 'daily' } : null;
+  }).filter(Boolean);
+  const costRange = store.libraryCostRange(p);
+  const owned = p.supps.every((id) => inProtocol.has(id));
+  return {
+    id: p.id, type: p.type || 'stack', name: p.name, tag: p.tag,
+    goal: p.goal, goalKey: p.goalKey || null, author: p.author || null,
+    desc: p.desc, supps, costRange, owned
+  };
+}
+
 /* ---------------- Router ---------------- */
 
 const PLANS = ['free', 'pro', 'coach'];
+const RESTOCK_MODES = ['approve', 'auto'];
 
 async function handleApi(req, res, pathname) {
   const method = req.method.toUpperCase();
@@ -101,6 +122,8 @@ async function handleApi(req, res, pathname) {
       user: store.publicUser(user),
       retailers: store.getRetailers(),
       categories: store.getCategories(),
+      goals: store.getGoals(),
+      frequencies: store.getFrequencies().map((f) => ({ key: f.key, label: f.label })),
       coaches: store.getCoaches(),
       testimonials: store.getTestimonials()
     });
@@ -124,21 +147,8 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === '/api/library' && method === 'GET') {
     const inProtocol = user ? new Set(store.getProtocol(user.id).map((p) => p.suppId)) : new Set();
-    const library = store.getLibrary().map((p) => {
-      const supps = p.supps.map((id) => {
-        const s = store.getSupplement(id);
-        return s ? { id: s.id, name: s.name, icon: s.icon } : null;
-      }).filter(Boolean);
-      const monthly = p.supps.reduce((sum, id) => {
-        const s = store.getSupplement(id);
-        if (!s) return sum;
-        const c = store.cheapestRetailer(s);
-        return sum + c.price * (30 / (s.servings / s.daily));
-      }, 0);
-      const owned = p.supps.every((id) => inProtocol.has(id));
-      return { id: p.id, name: p.name, tag: p.tag, goal: p.goal, desc: p.desc, supps, monthly: Math.round(monthly), owned };
-    });
-    return sendJson(res, 200, { library });
+    const library = store.getLibrary().map((p) => enrichLibraryEntry(p, inProtocol));
+    return sendJson(res, 200, { library, goals: store.getGoals() });
   }
 
   if (pathname === '/api/coaches' && method === 'GET') {
@@ -205,17 +215,40 @@ async function handleApi(req, res, pathname) {
     return sendJson(res, 200, { user: store.publicUser(updated) });
   }
 
+  /* ---- Settings (approve-before-buying vs auto-restock) ---- */
+
+  if (pathname === '/api/settings' && method === 'POST') {
+    if (!requireAuth()) return;
+    const body = await readBody(req);
+    const patch = {};
+    if (body.restockMode !== undefined) {
+      if (!RESTOCK_MODES.includes(body.restockMode)) return sendJson(res, 400, { error: 'invalid_mode', message: 'Restock mode must be approve or auto.' });
+      patch.restockMode = body.restockMode;
+    }
+    if (body.alertDays !== undefined) {
+      const n = parseInt(body.alertDays, 10);
+      if (!(n >= 1 && n <= 30)) return sendJson(res, 400, { error: 'invalid_alert_days', message: 'Alert window must be 1–30 days.' });
+      patch.alertDays = n;
+    }
+    const updated = store.setUserSettings(user.id, patch);
+    // Switching to auto takes effect immediately on anything already low.
+    const autoOrders = store.autoRestock(user.id);
+    return sendJson(res, 200, { user: store.publicUser(updated), autoOrders, ...protocolSummary(user.id) });
+  }
+
   /* ---- Protocol (auth required) ---- */
 
   if (pathname === '/api/protocol' && method === 'GET') {
     if (!requireAuth()) return;
-    return sendJson(res, 200, protocolSummary(user.id));
+    // Auto-restock fires on dashboard load when enabled.
+    const autoOrders = store.autoRestock(user.id);
+    return sendJson(res, 200, { ...protocolSummary(user.id), autoOrders });
   }
 
   if (pathname === '/api/protocol/add' && method === 'POST') {
     if (!requireAuth()) return;
     const body = await readBody(req);
-    const result = store.addToProtocol(user.id, body.suppId);
+    const result = store.addToProtocol(user.id, body.suppId, body.frequency);
     if (result.error === 'unknown_supplement') return sendJson(res, 404, { error: result.error, message: 'Supplement not found.' });
     if (result.error === 'already_added') return sendJson(res, 200, { ...protocolSummary(user.id), already: true });
     return sendJson(res, 201, protocolSummary(user.id));
@@ -229,17 +262,37 @@ async function handleApi(req, res, pathname) {
     return sendJson(res, 201, { ...protocolSummary(user.id), added: result.added, name: result.name });
   }
 
-  // /api/protocol/:suppId  (DELETE) and /api/protocol/:suppId/reorder (POST)
+  // /api/protocol/:suppId            DELETE  remove
+  // /api/protocol/:suppId/quote      GET     smart restock quote
+  // /api/protocol/:suppId/reorder    POST    place reorder (optionally bundled)
+  // /api/protocol/:suppId/frequency  POST    change serving frequency
   if (pathname.startsWith('/api/protocol/')) {
     if (!requireAuth()) return;
     const rest = pathname.slice('/api/protocol/'.length);
+
+    if (rest.endsWith('/quote') && method === 'GET') {
+      const suppId = decodeURIComponent(rest.slice(0, -'/quote'.length));
+      const result = store.quote(user.id, suppId);
+      if (result.error) return sendJson(res, 404, { error: result.error, message: 'Supplement not found.' });
+      return sendJson(res, 200, result);
+    }
+
     if (rest.endsWith('/reorder') && method === 'POST') {
       const suppId = decodeURIComponent(rest.slice(0, -'/reorder'.length));
       const body = await readBody(req);
-      const result = store.reorder(user.id, suppId, body.retailerKey);
+      const result = store.reorder(user.id, suppId, body.retailerKey, body.bundleWith);
       if (result.error) return sendJson(res, 400, { error: result.error, message: 'Not in your protocol.' });
-      return sendJson(res, 200, { ...protocolSummary(user.id), order: result.order });
+      return sendJson(res, 200, { ...protocolSummary(user.id), orders: result.orders });
     }
+
+    if (rest.endsWith('/frequency') && method === 'POST') {
+      const suppId = decodeURIComponent(rest.slice(0, -'/frequency'.length));
+      const body = await readBody(req);
+      const result = store.setFrequency(user.id, suppId, body.frequency);
+      if (result.error) return sendJson(res, 400, { error: result.error, message: 'Could not update frequency.' });
+      return sendJson(res, 200, protocolSummary(user.id));
+    }
+
     if (method === 'DELETE') {
       const suppId = decodeURIComponent(rest);
       const result = store.removeFromProtocol(user.id, suppId);

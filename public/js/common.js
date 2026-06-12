@@ -11,7 +11,8 @@
     { href: '/library', label: 'The Library', key: 'library' },
     { href: '/supplements', label: 'Supplements', key: 'supplements' },
     { href: '/coaches', label: 'Coaches', key: 'coaches' },
-    { href: '/pricing', label: 'Pricing', key: 'pricing' }
+    { href: '/pricing', label: 'Pricing', key: 'pricing' },
+    { href: '/partners', label: 'Partners', key: 'partners' }
   ];
 
   /* ---------- API client ---------- */
@@ -141,7 +142,7 @@
               '<a href="/library">The Library</a>' +
               '<a href="/pricing">Pricing</a>' +
               '<a href="/coaches">Coaches</a>' +
-              '<a href="/about">Blog</a>' +
+              '<a href="/partners">Partners</a>' +
               '<a href="/contact">Contact</a>' +
             '</nav>' +
           '</div>' +

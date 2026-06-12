@@ -41,7 +41,7 @@
           '<div class="db-card-top"><div class="db-ico">' + s.icon + '</div><div><h4>' + P.esc(s.name) + '</h4><div class="db-brand">' + P.esc(s.brand) + '</div></div></div>' +
           '<div class="db-meta"><span>' + s.category + '</span><span>' + P.esc(s.serving) + '</span><span>' + s.servings + ' servings</span></div>' +
           '<div class="db-price-row">' +
-            '<div class="db-price"><div class="from">from</div><div class="amt">' + P.fmt(s.cheapest.price) + '</div><div class="ret">' + P.esc(s.cheapest.name) + '</div></div>' +
+            '<div class="db-price"><div class="from">from</div><div class="amt">' + P.fmt(s.cheapest.price) + '</div><div class="ret">' + P.esc(s.cheapest.name) + ' · ' + P.fmt(s.perServe) + '/serve</div></div>' +
             '<button class="db-add' + (owned ? ' in-protocol' : '') + '" data-add="' + s.id + '">' + (owned ? '✓ In protocol' : 'Add to protocol +') + '</button>' +
           '</div>' +
         '</div>'
