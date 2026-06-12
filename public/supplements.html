@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A0F1E" />
+<title>Supplement Repository — Protocol</title>
+<meta name="description" content="Search a live catalogue of supplements sourced from Australia's top retailers. Tap any to add it to your protocol at the best price." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-page="supplements" data-nav="solid">
+
+<div id="site-nav"></div>
+
+<main>
+  <div class="page-head container">
+    <span class="eyebrow"><span class="dot"></span>Sourced from partner stores</span>
+    <h1>The supplement <span class="accent">repository</span></h1>
+    <p>A live catalogue pulled directly from Australia's top retailers. Tap any supplement to add it to your protocol — Protocol finds the cheapest price automatically.</p>
+  </div>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="db-controls">
+        <label class="search-box"><span class="si">🔍</span><input type="text" id="dbSearch" placeholder="Search supplements, brands or goals…" autocomplete="off" /></label>
+        <div class="filters" id="dbFilters"></div>
+      </div>
+      <p class="muted" id="resultCount" style="margin-bottom:18px;font-size:14px"></p>
+      <div class="db-grid" id="dbGrid"><div class="loading-block">Loading catalogue…</div></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/supplements.js"></script>
+</body>
+</html>

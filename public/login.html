@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A0F1E" />
+<title>Sign in — Protocol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-page="login" data-nav="solid">
+
+<div id="site-nav"></div>
+
+<main>
+  <div class="auth-wrap">
+    <div class="auth-card reveal in">
+      <h1>Follow the protocol.</h1>
+      <p class="sub">Sign in to your Protocol dashboard.</p>
+
+      <div class="form-error" id="formError"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Sign in</button>
+      </form>
+
+      <div class="auth-divider">or</div>
+      <button class="btn btn-ghost btn-block" id="demoBtn">▸ Try the live demo</button>
+      <p class="center muted" style="font-size:12.5px;margin-top:12px">Loads a fully populated demo protocol — no sign-up.</p>
+
+      <p class="auth-foot">New to Protocol? <a href="/signup">Start your protocol →</a></p>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

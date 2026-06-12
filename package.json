@@ -1,0 +1,16 @@
+{
+  "name": "protocol-app",
+  "version": "1.0.0",
+  "description": "Protocol — supplement tracking & biohacking app. Beta demo (full-stack, zero-dependency).",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true,
+  "license": "UNLICENSED"
+}

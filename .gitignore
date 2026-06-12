@@ -1,0 +1,11 @@
+# Runtime data (regenerated from seed on first boot)
+/data/db.json
+/data/db.json.tmp
+/data/.session_secret
+
+# Dependencies (this project has none, but just in case)
+/node_modules
+
+# Logs / OS
+*.log
+.DS_Store

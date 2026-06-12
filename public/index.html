@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A0F1E" />
+<title>Protocol — Your protocol. Perfected.</title>
+<meta name="description" content="Protocol tracks your supplement supply, reminds you before you run out, and connects you with certified biohacking coaches to optimise every part of your stack." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-page="home">
+
+<div id="site-nav"></div>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left reveal">
+        <span class="eyebrow"><span class="dot"></span>Now in beta · Australia</span>
+        <h1>Your protocol.<br><span class="accent">Perfected.</span></h1>
+        <p class="hero-sub">Protocol tracks your supplement supply, reminds you before you run out, and connects you with certified biohacking coaches to optimise every part of your stack.</p>
+        <div class="hero-cta">
+          <a href="/signup" class="btn btn-primary">Start Your Protocol</a>
+          <a href="#how" class="btn btn-ghost">See How It Works</a>
+        </div>
+        <div class="hero-meta">
+          <div class="stat"><b>10+</b><span>AU retailers compared</span></div>
+          <div class="divider"></div>
+          <div class="stat"><b>7 days</b><span>early run-out alerts</span></div>
+          <div class="divider"></div>
+          <div class="stat"><b>1-tap</b><span>best-price reorder</span></div>
+        </div>
+      </div>
+
+      <!-- Pure HTML/CSS phone mock -->
+      <div class="phone-wrap reveal d2">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="ps-top">
+              <div><div class="ps-title">Today's Protocol</div><div class="ps-sub">Wednesday · 4 active</div></div>
+              <div class="ps-avatar">JL</div>
+            </div>
+            <div class="ps-body">
+              <div class="ps-card"><div class="ps-card-top"><div class="ps-pill"><span class="ps-ico">💊</span>Creatine Mono</div><div class="ps-days ok">18 days</div></div><div class="ps-bar"><i style="width:60%"></i></div><button class="ps-reorder">Reorder · $34.95 ↻</button></div>
+              <div class="ps-card"><div class="ps-card-top"><div class="ps-pill"><span class="ps-ico">🌙</span>Mag Glycinate</div><div class="ps-days low">6 days</div></div><div class="ps-bar"><i class="low" style="width:20%"></i></div><button class="ps-reorder">Reorder · $29.90 ↻</button></div>
+              <div class="ps-card"><div class="ps-card-top"><div class="ps-pill"><span class="ps-ico">🧠</span>Lion's Mane</div><div class="ps-days crit">2 days</div></div><div class="ps-bar"><i class="crit" style="width:8%"></i></div><button class="ps-reorder">Reorder · $39.95 ↻</button></div>
+              <div class="ps-card"><div class="ps-card-top"><div class="ps-pill"><span class="ps-ico">☀️</span>Vitamin D3+K2</div><div class="ps-days ok">41 days</div></div><div class="ps-bar"><i style="width:82%"></i></div><button class="ps-reorder">Reorder · $24.95 ↻</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERACTIVE TRACKER (demo) ===== -->
+  <section class="section" id="tracker" style="padding-top:40px">
+    <div class="container">
+      <div class="section-head left reveal">
+        <span class="eyebrow"><span class="dot"></span>Live demo · try it now</span>
+        <h2 class="section-title">Follow the protocol. We'll track the rest.</h2>
+        <p class="section-sub">This is the Protocol dashboard. Supply counts down in real time, doses tick toward their next scheduled time, and the moment something runs low you reorder at the cheapest live price — in one tap. Play with it below, no sign-up needed.</p>
+      </div>
+      <div class="tracker-shell reveal d1">
+        <div class="tracker-head">
+          <div class="lhs"><h3>Demo Protocol</h3><p>Auto-tracking <span id="suppCount">0</span> supplements across your stack</p></div>
+          <div class="live-badge"><span class="live-dot"></span>Live · syncing</div>
+        </div>
+        <div class="tracker-stats">
+          <div class="tstat"><div class="v" id="statActive">0</div><div class="l">Active in protocol</div></div>
+          <div class="tstat"><div class="v warn" id="statLow">0</div><div class="l">Running low (&lt;7 days)</div></div>
+          <div class="tstat"><div class="v" id="statSpend">$0</div><div class="l">Monthly stack cost</div></div>
+        </div>
+        <div class="protocol-list" id="protocolList"><div class="loading-block">Loading your protocol…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUPPLEMENT DATABASE (demo) ===== -->
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="section-head left reveal">
+        <span class="eyebrow"><span class="dot"></span>Sourced from partner stores</span>
+        <h2 class="section-title">The supplement repository</h2>
+        <p class="section-sub">Search a live catalogue pulled directly from Australia's top retailers. Tap any supplement to add it straight to your protocol — Protocol finds the cheapest price automatically.</p>
+      </div>
+      <div class="db-controls reveal d1">
+        <label class="search-box"><span class="si">🔍</span><input type="text" id="dbSearch" placeholder="Search supplements, brands or goals…" autocomplete="off" /></label>
+        <div class="filters" id="dbFilters"></div>
+      </div>
+      <div class="db-grid" id="dbGrid"><div class="loading-block">Loading catalogue…</div></div>
+      <div class="center mt-4 reveal"><a href="/supplements" class="btn btn-subtle">Browse the full repository →</a></div>
+    </div>
+  </section>
+
+  <!-- ===== PARTNERS ===== -->
+  <section class="partners reveal">
+    <div class="container"><h3>Reorder from Australia's top supplement retailers — at the best price</h3></div>
+    <div class="logo-scroller"><div class="logo-track" id="logoTrack"></div></div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Three steps</span>
+        <h2 class="section-title">How Protocol works</h2>
+        <p class="section-sub">Set it once. Protocol does the counting, the comparing and the reminding — so you never break your stack again.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card reveal d1"><div class="step-num">01</div><div class="step-ico">🧱</div><h3>Build your protocol</h3><p>Add your supplements, doses and pack sizes in 2 minutes. Or start from an expert-built stack in one tap.</p></div>
+        <div class="step-card reveal d2"><div class="step-num">02</div><div class="step-ico">📉</div><h3>Protocol tracks the rest</h3><p>Your supply counts down automatically in the background. No spreadsheets, no guessing, no missed doses.</p></div>
+        <div class="step-card reveal d3"><div class="step-num">03</div><div class="step-ico">↻</div><h3>Reorder. Stay on protocol.</h3><p>Get an alert before you run out — with a one-click reorder link to the cheapest retailer in the country.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Everything in the stack</span>
+        <h2 class="section-title">Protocol-grade by design</h2>
+        <p class="section-sub">Precision tools for people who treat their health like a system worth optimising.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card reveal d1"><div class="feature-ico">🔔</div><h3>Protocol-grade alerts</h3><p>Get notified 7 days before anything in your stack runs out — never break a streak again.</p></div>
+        <div class="feature-card reveal d2"><div class="feature-ico">💊</div><h3>Full stack tracking</h3><p>Track unlimited supplements, doses, timings and schedules in one clean dashboard.</p></div>
+        <div class="feature-card reveal d3"><div class="feature-ico">💰</div><h3>Best price reorder</h3><p>Protocol compares prices across 10+ Australian retailers instantly, every single time.</p></div>
+        <div class="feature-card reveal d1"><div class="feature-ico">🧬</div><h3>Expert protocols</h3><p>Browse science-backed stacks for sleep, focus, recovery and performance — ready in one tap.</p></div>
+        <div class="feature-card reveal d2"><div class="feature-ico">👨‍⚕️</div><h3>Protocol coaches</h3><p>Async chat with certified biohacking coaches to dial in your stack around your goals.</p></div>
+        <div class="feature-card reveal d3"><div class="feature-ico">📊</div><h3>Track what works</h3><p>Log how you feel over time and see which protocols are actually moving the needle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIBRARY PREVIEW ===== -->
+  <section class="section" id="library-preview">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>The Library</span>
+        <h2 class="section-title">Protocols built by experts.<br>Followed by the obsessed.</h2>
+        <p class="section-sub">Browse our library of science-backed supplement protocols — each one ready to add to your stack in one tap.</p>
+      </div>
+      <div class="lib-grid" id="libPreview"><div class="loading-block">Loading protocols…</div></div>
+      <div class="center mt-4 reveal"><a href="/library" class="btn btn-subtle">See the full library →</a></div>
+    </div>
+  </section>
+
+  <!-- ===== COACHES ===== -->
+  <section class="section" id="coaches-preview">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Protocol Coach</span>
+        <h2 class="section-title">Your protocol, guided by experts</h2>
+        <p class="section-sub">Every Protocol Coach tier member gets direct async access to a certified biohacking coach — real humans who review your stack, suggest improvements, and keep you on track.</p>
+      </div>
+      <div class="coach-grid">
+        <div class="coach-card reveal d1"><div class="coach-top"><div class="coach-avatar">LM</div><div><div class="coach-name">Dr. Lena Marsh</div><div class="coach-cred">Sports Nutritionist · ISSN Certified</div></div></div><div class="coach-spec"><span class="lab">Speciality</span><span>Athletic performance &amp; recovery</span></div><p class="coach-quote">"The best protocol is the one you actually follow."</p></div>
+        <div class="coach-card reveal d2"><div class="coach-top"><div class="coach-avatar">JH</div><div><div class="coach-name">Jake Holloway</div><div class="coach-cred">Functional Medicine Coach</div></div></div><div class="coach-spec"><span class="lab">Speciality</span><span>Cognitive performance &amp; longevity</span></div><p class="coach-quote">"Most people are one protocol away from feeling completely different."</p></div>
+        <div class="coach-card reveal d3"><div class="coach-top"><div class="coach-avatar">PN</div><div><div class="coach-name">Priya Nair</div><div class="coach-cred">Integrative Health Practitioner</div></div></div><div class="coach-spec"><span class="lab">Speciality</span><span>Hormonal health &amp; sleep optimisation</span></div><p class="coach-quote">"Your stack should work as a system, not a collection of random pills."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="section" id="pricing-preview">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Pricing</span>
+        <h2 class="section-title">Choose your protocol</h2>
+        <p class="section-sub">Start free. Upgrade when your stack gets serious. Cancel anytime.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card reveal d1">
+          <div class="price-name">Free</div><div class="price-tagline">Start your first protocol</div>
+          <div class="price-amt"><span class="num">$0</span><span class="per">/month</span></div>
+          <ul class="price-feats"><li><span class="ck">✓</span>Track 3 supplements</li><li><span class="ck">✓</span>Basic reorder reminders</li><li><span class="ck">✓</span>2 free protocols from the library</li></ul>
+          <a href="/signup?plan=free" class="btn btn-ghost btn-block">Start Free</a>
+        </div>
+        <div class="price-card featured reveal d2">
+          <div class="popular-badge">Most Popular</div>
+          <div class="price-name">Protocol Pro</div><div class="price-tagline">Follow your protocol</div>
+          <div class="price-amt"><span class="num">$15</span><span class="per">/month</span></div>
+          <ul class="price-feats"><li><span class="ck">✓</span>Unlimited supplement tracking</li><li><span class="ck">✓</span>Full protocol library</li><li><span class="ck">✓</span>Best-price retailer comparison</li><li><span class="ck">✓</span>Priority reorder alerts</li></ul>
+          <a href="/signup?plan=pro" class="btn btn-primary btn-block">Start Protocol</a>
+        </div>
+        <div class="price-card reveal d3">
+          <div class="price-name">Protocol Coach</div><div class="price-tagline">Perfect your protocol</div>
+          <div class="price-amt"><span class="num">$39</span><span class="per">/month</span></div>
+          <ul class="price-feats"><li><span class="ck">✓</span>Everything in Pro</li><li><span class="ck">✓</span>Async coach chat</li><li><span class="ck">✓</span>Personalised stack review</li><li><span class="ck">✓</span>Monthly 1:1 check-in call</li></ul>
+          <a href="/signup?plan=coach" class="btn btn-ghost btn-block">Get a Coach</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="testi-grid">
+        <div class="testi-card reveal d1"><div class="testi-stars">★★★★★</div><p class="testi-quote">"I used to run out of creatine every 6 weeks. Haven't missed a dose since I started following my Protocol."</p><div class="testi-person"><div class="testi-avatar">JL</div><div class="testi-meta"><b>James L.</b><span>Competitive Cyclist</span></div></div></div>
+        <div class="testi-card reveal d2"><div class="testi-stars">★★★★★</div><p class="testi-quote">"I send the protocol library to every new client. It's the clearest supplement resource I've found."</p><div class="testi-person"><div class="testi-avatar">SR</div><div class="testi-meta"><b>Sarah R.</b><span>Personal Trainer</span></div></div></div>
+        <div class="testi-card reveal d3"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Set up my protocol in 10 minutes. Now I just get the reminder, click reorder, done."</p><div class="testi-person"><div class="testi-avatar">MT</div><div class="testi-meta"><b>Marcus T.</b><span>Software Engineer</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="final-cta reveal">
+      <h2>What's in your <span class="accent">protocol?</span></h2>
+      <p>Join the beta. Free to start. Built for people who take their health seriously.</p>
+      <a href="/signup" class="btn btn-primary btn-lg">Build My Protocol →</a>
+      <div class="final-note">Currently in beta — launching in Australia 2025</div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<!-- Reorder modal (shared) -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 id="modalTitle">Reorder</h3><button class="modal-close" id="modalClose" aria-label="Close">×</button></div>
+    <p class="modal-sub" id="modalSub"></p>
+    <div class="price-list" id="modalPriceList"></div>
+    <button class="btn btn-primary btn-block" id="modalConfirm">Confirm reorder</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/landing.js"></script>
+</body>
+</html>
