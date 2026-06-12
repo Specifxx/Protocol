@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A0F1E" />
+<title>Protocol — Your protocol. Perfected.</title>
+<meta name="description" content="Protocol tracks your supplement supply, reminds you before you run out, and connects you with certified biohacking coaches to optimise every part of your stack." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   PROTOCOL — beta demo landing page
+   Single-file build. All CSS + JS inline.
+   ========================================================= */
+
+:root{
+  --navy:#0A0F1E;
+  --navy-2:#0c1224;
+  --surface:#141B2D;
+  --surface-2:#1a2238;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --green:#00FF87;
+  --green-dim:#0bd673;
+  --green-soft:rgba(0,255,135,.12);
+  --green-glow:rgba(0,255,135,.35);
+  --white:#ffffff;
+  --text:#E8ECF4;
+  --muted:#9AA6BF;
+  --muted-2:#6f7c98;
+  --amber:#ffce4d;
+  --red:#ff6b6b;
+  --radius:18px;
+  --radius-sm:12px;
+  --maxw:1200px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.7);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--navy);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--green);color:var(--navy)}
+
+/* ---------- Animated gradient backdrop ---------- */
+.bg-aurora{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 75% 8%, rgba(0,255,135,.10), transparent 60%),
+    radial-gradient(55% 45% at 15% 20%, rgba(40,90,200,.16), transparent 60%),
+    radial-gradient(70% 60% at 85% 80%, rgba(0,255,135,.06), transparent 60%),
+    linear-gradient(180deg,#0A0F1E 0%, #0A0F1E 100%);
+  animation:auroraShift 22s ease-in-out infinite alternate;
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
+  mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
+}
+@keyframes auroraShift{
+  0%{background-position:0 0,0 0,0 0,0 0;filter:hue-rotate(0deg)}
+  100%{background-position:6% 4%,-4% 6%,3% -3%,0 0;filter:hue-rotate(8deg)}
+}
+
+/* ---------- Layout helpers ---------- */
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.section{padding:96px 0;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--green);
+  padding:7px 14px;border:1px solid var(--green-soft);border-radius:100px;
+  background:var(--green-soft);
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.section-head{max-width:680px;margin:0 auto 56px;text-align:center}
+.section-head.left{margin-left:0;text-align:left}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08;color:var(--white);font-weight:800}
+.section-title{font-size:clamp(28px,4.2vw,46px);margin:18px 0 14px}
+.section-sub{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:620px;margin:0 auto}
+.section-head.left .section-sub{margin:0}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:700;font-size:15px;letter-spacing:.01em;
+  padding:14px 26px;border-radius:100px;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+  white-space:nowrap;border:1px solid transparent;
+}
+.btn-primary{
+  background:var(--green);color:#05230f;
+  box-shadow:0 10px 30px -8px var(--green-glow),inset 0 0 0 1px rgba(255,255,255,.2);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px var(--green-glow)}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--white);border-color:var(--line-strong)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.btn-block{width:100%}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* ---------- Navbar ---------- */
+.nav{
+  position:sticky;top:0;z-index:100;
+  transition:background .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(10,15,30,.72);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 30px -18px rgba(0,0,0,.8);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:2px;font-weight:800;font-size:22px;color:var(--white);letter-spacing:-.02em}
+.logo .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:3px;margin-bottom:-10px;box-shadow:0 0 12px var(--green)}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{color:var(--muted);font-weight:500;font-size:15px;transition:color .2s var(--ease);position:relative}
+.nav-links a:hover{color:var(--white)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--green);transition:width .25s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.nav-toggle{display:none;font-size:24px;color:var(--white);padding:6px}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 72px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,72px);font-weight:900;letter-spacing:-.035em;margin:22px 0 22px}
+.hero h1 .accent{color:var(--green);text-shadow:0 0 40px var(--green-glow)}
+.hero-sub{font-size:clamp(17px,2.1vw,20px);color:var(--muted);max-width:540px;margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.hero-meta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;color:var(--muted-2);font-size:14px}
+.hero-meta .stat{display:flex;flex-direction:column}
+.hero-meta .stat b{color:var(--white);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.hero-meta .divider{width:1px;height:34px;background:var(--line)}
+
+/* ---------- Phone mock ---------- */
+.phone-wrap{display:flex;justify-content:center;position:relative}
+.phone-wrap::before{
+  content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,var(--green-glow),transparent 70%);
+  filter:blur(40px);opacity:.5;top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;
+}
+.phone{
+  position:relative;z-index:1;width:300px;border-radius:40px;
+  background:linear-gradient(160deg,#1c2540,#0d1424);
+  padding:12px;border:1px solid var(--line-strong);
+  box-shadow:var(--shadow),0 0 0 6px rgba(255,255,255,.02);
+  animation:floaty 6s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.phone-notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:#05080f;border-radius:0 0 14px 14px;z-index:3}
+.phone-screen{
+  background:linear-gradient(180deg,#0b1120,#0a0f1e);
+  border-radius:30px;overflow:hidden;height:600px;display:flex;flex-direction:column;
+}
+.ps-top{padding:30px 18px 14px;display:flex;align-items:center;justify-content:space-between}
+.ps-top .ps-title{font-size:17px;font-weight:800;color:#fff}
+.ps-top .ps-sub{font-size:11px;color:var(--muted-2)}
+.ps-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--green),#0bd673);display:flex;align-items:center;justify-content:center;color:#05230f;font-weight:800;font-size:13px}
+.ps-body{padding:6px 14px 16px;overflow:hidden;flex:1}
+.ps-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:13px 14px;margin-bottom:11px;transition:transform .3s var(--ease),border-color .3s var(--ease);
+}
+.ps-card:hover{transform:translateY(-2px);border-color:var(--green-soft)}
+.ps-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.ps-pill{font-size:12px;font-weight:600;color:#fff;display:flex;align-items:center;gap:7px}
+.ps-ico{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--green-soft)}
+.ps-days{font-size:11px;font-weight:700}
+.ps-days.ok{color:var(--green)}.ps-days.low{color:var(--amber)}.ps-days.crit{color:var(--red)}
+.ps-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:10px}
+.ps-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--green),#0bd673)}
+.ps-bar i.low{background:linear-gradient(90deg,#ffce4d,#ffae3d)}
+.ps-bar i.crit{background:linear-gradient(90deg,#ff8a6b,#ff6b6b)}
+.ps-reorder{
+  width:100%;font-size:12px;font-weight:700;color:var(--green);
+  background:var(--green-soft);border:1px solid var(--green-soft);border-radius:9px;padding:8px;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s var(--ease);
+}
+.ps-reorder:hover{background:var(--green);color:#05230f}
+
+/* ---------- Live tracker (main interactive demo) ---------- */
+.tracker-shell{
+  background:linear-gradient(180deg,rgba(20,27,45,.9),rgba(12,18,36,.9));
+  border:1px solid var(--line);border-radius:24px;padding:26px;
+  box-shadow:var(--shadow);
+}
+.tracker-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.tracker-head .lhs h3{font-size:22px;margin-bottom:6px}
+.tracker-head .lhs p{color:var(--muted);font-size:14px}
+.live-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--green);background:var(--green-soft);padding:6px 12px;border-radius:100px;border:1px solid var(--green-soft)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--green-glow)}50%{opacity:.45;box-shadow:0 0 0 6px transparent}}
+.tracker-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.tstat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tstat .v{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.tstat .v.warn{color:var(--amber)}
+.tstat .l{font-size:12px;color:var(--muted);font-weight:500}
+.protocol-list{display:grid;gap:12px}
+.supp-row{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
+  transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
+  position:relative;overflow:hidden;
+}
+.supp-row:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 16px 34px -22px rgba(0,0,0,.8)}
+.supp-row.added{animation:addPop .6s var(--ease)}
+@keyframes addPop{0%{transform:scale(.96);opacity:0;background:var(--green-soft)}100%{transform:scale(1);opacity:1}}
+.supp-ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--surface-2);border:1px solid var(--line)}
+.supp-main{min-width:0}
+.supp-name{font-weight:700;color:#fff;font-size:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.supp-tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--green-soft);color:var(--green)}
+.supp-dose{font-size:13px;color:var(--muted-2);margin:3px 0 9px}
+.supp-progress{display:flex;align-items:center;gap:12px}
+.supp-bar{flex:1;height:7px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden;min-width:80px}
+.supp-bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--green),#0bd673);transition:width .6s var(--ease)}
+.supp-bar i.low{background:linear-gradient(90deg,#ffce4d,#ffae3d)}
+.supp-bar i.crit{background:linear-gradient(90deg,#ff8a6b,#ff6b6b)}
+.supp-daysleft{font-size:12.5px;font-weight:700;white-space:nowrap}
+.supp-daysleft.ok{color:var(--green)}.supp-daysleft.low{color:var(--amber)}.supp-daysleft.crit{color:var(--red)}
+.supp-next{font-size:11px;color:var(--muted-2);margin-top:7px;display:flex;align-items:center;gap:6px}
+.supp-next b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:700}
+.supp-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.supp-price{font-size:12px;color:var(--muted)}
+.supp-price b{color:#fff;font-weight:700}
+.supp-reorder{
+  font-size:13px;font-weight:700;color:var(--green);background:var(--green-soft);
+  border:1px solid var(--green-soft);border-radius:10px;padding:9px 16px;
+  display:flex;align-items:center;gap:7px;transition:.22s var(--ease);
+}
+.supp-reorder:hover{background:var(--green);color:#05230f;transform:translateY(-1px)}
+.supp-remove{font-size:18px;color:var(--muted-2);line-height:1;padding:2px 6px;border-radius:6px;transition:.2s var(--ease)}
+.supp-remove:hover{color:var(--red);background:rgba(255,107,107,.1)}
+
+/* ---------- Supplement database ---------- */
+.db-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.search-box{
+  flex:1;min-width:240px;position:relative;display:flex;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 16px;
+  transition:border-color .25s var(--ease),box-shadow .25s var(--ease);
+}
+.search-box:focus-within{border-color:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+.search-box .si{font-size:17px;color:var(--muted-2);margin-right:10px}
+.search-box input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:15px;padding:14px 0;font-family:inherit}
+.search-box input::placeholder{color:var(--muted-2)}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.chip{
+  font-size:13px;font-weight:600;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:9px 16px;
+  transition:.22s var(--ease);
+}
+.chip:hover{color:#fff;border-color:var(--line-strong)}
+.chip.active{background:var(--green);color:#05230f;border-color:var(--green)}
+.db-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.db-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;
+  display:flex;flex-direction:column;gap:12px;transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
+  position:relative;
+}
+.db-card:hover{transform:translateY(-4px);border-color:var(--green-soft);box-shadow:0 22px 44px -26px rgba(0,0,0,.85)}
+.db-card-top{display:flex;align-items:center;gap:13px}
+.db-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;background:var(--surface-2);border:1px solid var(--line);flex-shrink:0}
+.db-card h4{font-size:16px;color:#fff;font-weight:700;letter-spacing:-.01em}
+.db-brand{font-size:12.5px;color:var(--muted-2)}
+.db-meta{display:flex;gap:8px;flex-wrap:wrap}
+.db-meta span{font-size:11px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+.db-price-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:auto;padding-top:6px}
+.db-price .from{font-size:11px;color:var(--muted-2)}
+.db-price .amt{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.db-price .ret{font-size:11.5px;color:var(--green);font-weight:600}
+.db-add{
+  font-size:13px;font-weight:700;color:var(--green);background:var(--green-soft);
+  border:1px solid var(--green-soft);border-radius:10px;padding:9px 14px;white-space:nowrap;
+  transition:.22s var(--ease);display:flex;align-items:center;gap:6px;
+}
+.db-add:hover{background:var(--green);color:#05230f}
+.db-add.in-protocol{background:transparent;border-color:var(--line-strong);color:var(--muted)}
+.db-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0;font-size:15px}
+
+/* ---------- Partner logos ---------- */
+.partners{padding:54px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(12,18,36,.4)}
+.partners h3{text-align:center;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:30px;text-transform:none}
+.logo-scroller{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.logo-track{display:flex;gap:18px;width:max-content;animation:scrollX 32s linear infinite}
+.logo-scroller:hover .logo-track{animation-play-state:paused}
+@keyframes scrollX{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.logo-tile{
+  flex-shrink:0;display:flex;align-items:center;gap:11px;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 28px;min-width:210px;transition:.3s var(--ease);
+}
+.logo-tile:hover{border-color:var(--green-soft);background:var(--surface-2)}
+.logo-mark{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#05230f;font-size:15px;background:linear-gradient(135deg,var(--green),#0bd673);flex-shrink:0}
+.logo-name{font-weight:700;color:var(--text);font-size:15px;white-space:nowrap}
+.logo-name small{display:block;font-weight:500;color:var(--muted-2);font-size:11px;letter-spacing:.04em}
+
+/* ---------- How it works ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step-card{
+  background:linear-gradient(180deg,var(--surface),rgba(20,27,45,.5));
+  border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),border-color .35s var(--ease);
+}
+.step-card:hover{transform:translateY(-5px);border-color:var(--green-soft)}
+.step-card::after{content:"";position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:var(--green-soft);filter:blur(30px);opacity:0;transition:opacity .4s var(--ease)}
+.step-card:hover::after{opacity:.6}
+.step-num{font-size:54px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--green);letter-spacing:-.04em;line-height:1;margin-bottom:14px;opacity:.9}
+.step-ico{font-size:28px;margin-bottom:14px}
+.step-card h3{font-size:21px;margin-bottom:10px}
+.step-card p{color:var(--muted);font-size:15px}
+
+/* ---------- Features grid ---------- */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease);
+}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--green-soft);background:var(--surface-2)}
+.feature-ico{
+  width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;background:var(--green-soft);border:1px solid var(--green-soft);margin-bottom:18px;
+}
+.feature-card h3{font-size:19px;margin-bottom:9px}
+.feature-card p{color:var(--muted);font-size:15px}
+
+/* ---------- Protocol library ---------- */
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lib-card{
+  background:linear-gradient(180deg,var(--surface),rgba(20,27,45,.4));
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  display:flex;flex-direction:column;gap:14px;
+  transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.lib-card:hover{transform:translateY(-6px);border-color:var(--green-soft);box-shadow:0 26px 50px -28px rgba(0,0,0,.85)}
+.lib-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lib-card h3{font-size:20px}
+.goal-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:8px}
+.goal-recovery{background:rgba(110,168,255,.14);color:#7db4ff}
+.goal-cognition{background:rgba(0,255,135,.14);color:var(--green)}
+.goal-performance{background:rgba(255,138,107,.14);color:#ff9d7e}
+.lib-supps{display:flex;flex-direction:column;gap:8px}
+.lib-supp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text)}
+.lib-supp .b{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.lib-desc{color:var(--muted);font-size:14px}
+.lib-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.lib-cost{font-size:13px;color:var(--muted)}
+.lib-cost b{color:#fff;font-size:16px;font-weight:800}
+.lib-add{font-size:14px;font-weight:700;color:var(--green);display:flex;align-items:center;gap:6px;transition:.22s var(--ease)}
+.lib-add:hover{gap:11px;color:#fff}
+
+/* ---------- Coaches ---------- */
+.coach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.coach-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  transition:transform .35s var(--ease),border-color .35s var(--ease);
+}
+.coach-card:hover{transform:translateY(-5px);border-color:var(--green-soft)}
+.coach-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.coach-avatar{
+  width:60px;height:60px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#05230f;
+  background:linear-gradient(135deg,var(--green),#0bd673);
+  box-shadow:0 0 0 4px var(--green-soft);
+}
+.coach-name{font-size:18px;font-weight:700;color:#fff}
+.coach-cred{font-size:13px;color:var(--green);font-weight:600}
+.coach-spec{font-size:13.5px;color:var(--muted);margin-bottom:16px;display:flex;gap:7px;align-items:flex-start}
+.coach-spec .lab{color:var(--muted-2);flex-shrink:0}
+.coach-quote{font-size:15px;color:var(--text);font-style:italic;line-height:1.55;padding-left:14px;border-left:2px solid var(--green)}
+
+/* ---------- Pricing ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.price-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:32px 28px;
+  display:flex;flex-direction:column;position:relative;
+  transition:transform .35s var(--ease),border-color .35s var(--ease);
+}
+.price-card:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+.price-card.featured{
+  border-color:var(--green);
+  box-shadow:0 0 0 1px var(--green),0 0 40px -6px var(--green-glow),0 30px 60px -30px rgba(0,0,0,.9);
+  background:linear-gradient(180deg,rgba(0,255,135,.06),var(--surface) 40%);
+  transform:scale(1.03);
+}
+.price-card.featured:hover{transform:scale(1.03) translateY(-5px)}
+.popular-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#05230f;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:6px 16px;border-radius:100px;box-shadow:0 8px 20px -6px var(--green-glow);white-space:nowrap;
+}
+.price-name{font-size:18px;font-weight:700;color:#fff;margin-bottom:6px}
+.price-tagline{font-size:13.5px;color:var(--muted);margin-bottom:20px}
+.price-amt{display:flex;align-items:baseline;gap:4px;margin-bottom:24px}
+.price-amt .num{font-size:46px;font-weight:900;color:#fff;letter-spacing:-.03em}
+.price-amt .per{font-size:15px;color:var(--muted)}
+.price-feats{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:28px;flex:1}
+.price-feats li{display:flex;align-items:flex-start;gap:11px;font-size:14.5px;color:var(--text)}
+.price-feats .ck{color:var(--green);font-weight:800;flex-shrink:0;margin-top:1px}
+
+/* ---------- Testimonials ---------- */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  transition:transform .35s var(--ease),border-color .35s var(--ease);
+}
+.testi-card:hover{transform:translateY(-4px);border-color:var(--green-soft)}
+.testi-quote{font-size:16px;color:var(--text);line-height:1.6;margin-bottom:20px}
+.testi-stars{color:var(--green);font-size:13px;letter-spacing:2px;margin-bottom:14px}
+.testi-person{display:flex;align-items:center;gap:13px}
+.testi-avatar{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;
+  background:linear-gradient(135deg,#2a3550,#1a2238);border:1px solid var(--line-strong);
+}
+.testi-meta b{display:block;color:#fff;font-size:15px;font-weight:700}
+.testi-meta span{font-size:13px;color:var(--muted)}
+
+/* ---------- Final CTA ---------- */
+.final-cta{
+  margin:0 24px;
+  background:
+    radial-gradient(80% 120% at 50% 0%, rgba(0,255,135,.16), transparent 60%),
+    linear-gradient(180deg,#0e1730,#0a0f1e);
+  border:1px solid var(--green-soft);border-radius:32px;
+  padding:80px 32px;text-align:center;position:relative;overflow:hidden;
+}
+.final-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,var(--green-glow),transparent 55%);opacity:.5}
+.final-cta>*{position:relative;z-index:1}
+.final-cta h2{font-size:clamp(34px,5.5vw,60px);font-weight:900;letter-spacing:-.03em;margin-bottom:18px}
+.final-cta h2 .accent{color:var(--green);text-shadow:0 0 40px var(--green-glow)}
+.final-cta p{color:var(--muted);font-size:18px;max-width:520px;margin:0 auto 32px}
+.final-cta .btn{font-size:17px;padding:17px 36px}
+.final-note{margin-top:20px;font-size:13px;color:var(--muted-2);letter-spacing:.02em}
+
+/* ---------- Footer ---------- */
+.footer{padding:64px 0 40px;border-top:1px solid var(--line);margin-top:40px}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:40px}
+.footer-brand{max-width:300px}
+.footer-brand .logo{margin-bottom:12px}
+.footer-tag{color:var(--muted);font-size:15px}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.footer-links a{color:var(--muted);font-size:15px;font-weight:500;transition:color .2s var(--ease)}
+.footer-links a:hover{color:var(--green)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.footer-disclaimer{color:var(--muted-2);font-size:13px;max-width:560px}
+.footer-copy{color:var(--muted-2);font-size:13px}
+
+/* ---------- Toast ---------- */
+.toast-wrap{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.toast{
+  background:rgba(20,27,45,.95);backdrop-filter:blur(14px);border:1px solid var(--green-soft);
+  border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 20px 40px -16px rgba(0,0,0,.8);min-width:280px;max-width:92vw;
+  animation:toastIn .4s var(--ease);
+}
+.toast .ti{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--green-soft);flex-shrink:0}
+.toast .tt b{color:#fff;font-size:14.5px;font-weight:700;display:block}
+.toast .tt span{color:var(--muted);font-size:13px}
+.toast.out{animation:toastOut .35s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(20px) scale(.96)}}
+
+/* ---------- Reorder modal ---------- */
+.modal-overlay{
+  position:fixed;inset:0;z-index:900;background:rgba(5,8,15,.7);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s var(--ease);
+}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{
+  background:linear-gradient(180deg,var(--surface),var(--navy-2));border:1px solid var(--line-strong);
+  border-radius:22px;padding:28px;max-width:440px;width:100%;
+  box-shadow:var(--shadow);transform:translateY(16px) scale(.98);transition:transform .3s var(--ease);
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.modal-head h3{font-size:20px}
+.modal-close{font-size:22px;color:var(--muted-2);line-height:1;padding:4px 8px;border-radius:8px;transition:.2s}
+.modal-close:hover{color:#fff;background:rgba(255,255,255,.06)}
+.modal-sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.price-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.price-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:14px 16px;transition:.25s var(--ease);
+}
+.price-opt.best{border-color:var(--green);background:var(--green-soft)}
+.price-opt .ret-name{display:flex;align-items:center;gap:11px;font-weight:600;color:#fff;font-size:14.5px}
+.price-opt .ret-mark{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#05230f;background:linear-gradient(135deg,var(--green),#0bd673)}
+.price-opt .ret-price{font-weight:800;color:#fff;font-size:16px}
+.price-opt .best-flag{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:rgba(0,255,135,.15);padding:3px 8px;border-radius:6px;margin-left:8px}
+
+/* ---------- Reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .phone-wrap{order:-1}
+  .steps,.feature-grid,.lib-grid,.coach-grid,.price-grid,.testi-grid,.db-grid{grid-template-columns:1fr 1fr}
+  .price-card.featured{transform:none}
+  .price-card.featured:hover{transform:translateY(-5px)}
+  .nav-links{display:none}
+}
+@media(max-width:680px){
+  .section{padding:72px 0}
+  .container{padding:0 18px}
+  .nav-cta .btn-ghost{display:none}
+  .nav-toggle{display:block}
+  .nav-links.open{
+    display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
+    background:rgba(10,15,30,.97);backdrop-filter:blur(18px);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line);align-items:flex-start;
+  }
+  .steps,.feature-grid,.lib-grid,.coach-grid,.price-grid,.testi-grid,.db-grid,.tracker-stats{grid-template-columns:1fr}
+  .supp-row{grid-template-columns:auto 1fr;gap:13px}
+  .supp-right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;width:100%;padding-top:6px;border-top:1px solid var(--line)}
+  .hero h1{font-size:40px}
+  .tracker-shell{padding:18px}
+  .supp-row{padding:14px}
+  .final-cta{padding:56px 22px;margin:0 18px}
+  .hero-meta .divider{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.1s!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-aurora"></div>
+<div class="bg-grid"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo">Protocol<span class="logo-dot"></span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#library">The Library</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#pricing" class="btn btn-ghost btn-sm">Sign in</a>
+      <a href="#tracker" class="btn btn-primary btn-sm">Start Your Protocol</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-left reveal">
+      <span class="eyebrow"><span class="dot"></span>Now in beta · Australia</span>
+      <h1>Your protocol.<br><span class="accent">Perfected.</span></h1>
+      <p class="hero-sub">Protocol tracks your supplement supply, reminds you before you run out, and connects you with certified biohacking coaches to optimise every part of your stack.</p>
+      <div class="hero-cta">
+        <a href="#tracker" class="btn btn-primary">Start Your Protocol</a>
+        <a href="#how" class="btn btn-ghost">See How It Works</a>
+      </div>
+      <div class="hero-meta">
+        <div class="stat"><b>10+</b><span>AU retailers compared</span></div>
+        <div class="divider"></div>
+        <div class="stat"><b>7 days</b><span>early run-out alerts</span></div>
+        <div class="divider"></div>
+        <div class="stat"><b>1-tap</b><span>best-price reorder</span></div>
+      </div>
+    </div>
+
+    <!-- Pure HTML/CSS phone mock -->
+    <div class="phone-wrap reveal d2">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="ps-top">
+            <div>
+              <div class="ps-title">Today's Protocol</div>
+              <div class="ps-sub">Wednesday · 4 active</div>
+            </div>
+            <div class="ps-avatar">JL</div>
+          </div>
+          <div class="ps-body">
+            <div class="ps-card">
+              <div class="ps-card-top">
+                <div class="ps-pill"><span class="ps-ico">💊</span>Creatine Mono</div>
+                <div class="ps-days ok">18 days</div>
+              </div>
+              <div class="ps-bar"><i style="width:60%"></i></div>
+              <button class="ps-reorder">Reorder · $34.95 ↻</button>
+            </div>
+            <div class="ps-card">
+              <div class="ps-card-top">
+                <div class="ps-pill"><span class="ps-ico">🌙</span>Mag Glycinate</div>
+                <div class="ps-days low">6 days</div>
+              </div>
+              <div class="ps-bar"><i class="low" style="width:20%"></i></div>
+              <button class="ps-reorder">Reorder · $29.90 ↻</button>
+            </div>
+            <div class="ps-card">
+              <div class="ps-card-top">
+                <div class="ps-pill"><span class="ps-ico">🧠</span>Lion's Mane</div>
+                <div class="ps-days crit">2 days</div>
+              </div>
+              <div class="ps-bar"><i class="crit" style="width:8%"></i></div>
+              <button class="ps-reorder">Reorder · $39.95 ↻</button>
+            </div>
+            <div class="ps-card">
+              <div class="ps-card-top">
+                <div class="ps-pill"><span class="ps-ico">☀️</span>Vitamin D3+K2</div>
+                <div class="ps-days ok">41 days</div>
+              </div>
+              <div class="ps-bar"><i style="width:82%"></i></div>
+              <button class="ps-reorder">Reorder · $24.95 ↻</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE TRACKER ============ -->
+<section class="section" id="tracker" style="padding-top:40px">
+  <div class="container">
+    <div class="section-head left reveal">
+      <span class="eyebrow"><span class="dot"></span>Live demo · your active protocol</span>
+      <h2 class="section-title">Follow the protocol. We'll track the rest.</h2>
+      <p class="section-sub">This is the Protocol dashboard. Supply counts down in real time, doses tick toward their next scheduled time, and the moment something runs low, you reorder at the cheapest live price — in one tap.</p>
+    </div>
+
+    <div class="tracker-shell reveal d1">
+      <div class="tracker-head">
+        <div class="lhs">
+          <h3>James's Protocol</h3>
+          <p>Auto-tracking <span id="suppCount">4</span> supplements across your stack</p>
+        </div>
+        <div class="live-badge"><span class="live-dot"></span>Live · syncing</div>
+      </div>
+
+      <div class="tracker-stats">
+        <div class="tstat"><div class="v" id="statActive">4</div><div class="l">Active in protocol</div></div>
+        <div class="tstat"><div class="v warn" id="statLow">2</div><div class="l">Running low (&lt;7 days)</div></div>
+        <div class="tstat"><div class="v" id="statSpend">$118</div><div class="l">Monthly stack cost</div></div>
+      </div>
+
+      <div class="protocol-list" id="protocolList"><!-- rows injected by JS --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPLEMENT DATABASE ============ -->
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="section-head left reveal">
+      <span class="eyebrow"><span class="dot"></span>Sourced from partner stores</span>
+      <h2 class="section-title">The supplement repository</h2>
+      <p class="section-sub">Search a live catalogue pulled directly from Australia's top retailers. Tap any supplement to add it straight to your protocol — Protocol finds the cheapest price automatically.</p>
+    </div>
+
+    <div class="db-controls reveal d1">
+      <label class="search-box">
+        <span class="si">🔍</span>
+        <input type="text" id="dbSearch" placeholder="Search supplements, brands or goals…" autocomplete="off" />
+      </label>
+      <div class="filters" id="dbFilters"><!-- chips injected --></div>
+    </div>
+
+    <div class="db-grid" id="dbGrid"><!-- cards injected --></div>
+  </div>
+</section>
+
+<!-- ============ 2. PARTNERS ============ -->
+<section class="partners reveal">
+  <div class="container">
+    <h3>Reorder from Australia's top supplement retailers — at the best price</h3>
+  </div>
+  <div class="logo-scroller">
+    <div class="logo-track" id="logoTrack"><!-- injected, duplicated for loop --></div>
+  </div>
+</section>
+
+<!-- ============ 3. HOW IT WORKS ============ -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Three steps</span>
+      <h2 class="section-title">How Protocol works</h2>
+      <p class="section-sub">Set it once. Protocol does the counting, the comparing and the reminding — so you never break your stack again.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card reveal d1">
+        <div class="step-num">01</div>
+        <div class="step-ico">🧱</div>
+        <h3>Build your protocol</h3>
+        <p>Add your supplements, doses and pack sizes in 2 minutes. Or start from an expert-built stack in one tap.</p>
+      </div>
+      <div class="step-card reveal d2">
+        <div class="step-num">02</div>
+        <div class="step-ico">📉</div>
+        <h3>Protocol tracks the rest</h3>
+        <p>Your supply counts down automatically in the background. No spreadsheets, no guessing, no missed doses.</p>
+      </div>
+      <div class="step-card reveal d3">
+        <div class="step-num">03</div>
+        <div class="step-ico">↻</div>
+        <h3>Reorder. Stay on protocol.</h3>
+        <p>Get an alert before you run out — with a one-click reorder link to the cheapest retailer in the country.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. FEATURES ============ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Everything in the stack</span>
+      <h2 class="section-title">Protocol-grade by design</h2>
+      <p class="section-sub">Precision tools for people who treat their health like a system worth optimising.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal d1"><div class="feature-ico">🔔</div><h3>Protocol-grade alerts</h3><p>Get notified 7 days before anything in your stack runs out — never break a streak again.</p></div>
+      <div class="feature-card reveal d2"><div class="feature-ico">💊</div><h3>Full stack tracking</h3><p>Track unlimited supplements, doses, timings and schedules in one clean dashboard.</p></div>
+      <div class="feature-card reveal d3"><div class="feature-ico">💰</div><h3>Best price reorder</h3><p>Protocol compares prices across 10+ Australian retailers instantly, every single time.</p></div>
+      <div class="feature-card reveal d1"><div class="feature-ico">🧬</div><h3>Expert protocols</h3><p>Browse science-backed stacks for sleep, focus, recovery and performance — ready in one tap.</p></div>
+      <div class="feature-card reveal d2"><div class="feature-ico">👨‍⚕️</div><h3>Protocol coaches</h3><p>Async chat with certified biohacking coaches to dial in your stack around your goals.</p></div>
+      <div class="feature-card reveal d3"><div class="feature-ico">📊</div><h3>Track what works</h3><p>Log how you feel over time and see which protocols are actually moving the needle.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PROTOCOL LIBRARY ============ -->
+<section class="section" id="library">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>The Library</span>
+      <h2 class="section-title">Protocols built by experts.<br>Followed by the obsessed.</h2>
+      <p class="section-sub">Browse our library of science-backed supplement protocols — each one ready to add to your stack in one tap.</p>
+    </div>
+    <div class="lib-grid" id="libGrid"><!-- injected --></div>
+  </div>
+</section>
+
+<!-- ============ 6. COACHES ============ -->
+<section class="section" id="coaches">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Protocol Coach</span>
+      <h2 class="section-title">Your protocol, guided by experts</h2>
+      <p class="section-sub">Every Protocol Coach tier member gets direct async access to a certified biohacking coach — real humans who review your stack, suggest improvements, and keep you on track.</p>
+    </div>
+    <div class="coach-grid">
+      <div class="coach-card reveal d1">
+        <div class="coach-top"><div class="coach-avatar">LM</div><div><div class="coach-name">Dr. Lena Marsh</div><div class="coach-cred">Sports Nutritionist · ISSN Certified</div></div></div>
+        <div class="coach-spec"><span class="lab">Speciality</span><span>Athletic performance &amp; recovery</span></div>
+        <p class="coach-quote">"The best protocol is the one you actually follow."</p>
+      </div>
+      <div class="coach-card reveal d2">
+        <div class="coach-top"><div class="coach-avatar">JH</div><div><div class="coach-name">Jake Holloway</div><div class="coach-cred">Functional Medicine Coach</div></div></div>
+        <div class="coach-spec"><span class="lab">Speciality</span><span>Cognitive performance &amp; longevity</span></div>
+        <p class="coach-quote">"Most people are one protocol away from feeling completely different."</p>
+      </div>
+      <div class="coach-card reveal d3">
+        <div class="coach-top"><div class="coach-avatar">PN</div><div><div class="coach-name">Priya Nair</div><div class="coach-cred">Integrative Health Practitioner</div></div></div>
+        <div class="coach-spec"><span class="lab">Speciality</span><span>Hormonal health &amp; sleep optimisation</span></div>
+        <p class="coach-quote">"Your stack should work as a system, not a collection of random pills."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Pricing</span>
+      <h2 class="section-title">Choose your protocol</h2>
+      <p class="section-sub">Start free. Upgrade when your stack gets serious. Cancel anytime.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal d1">
+        <div class="price-name">Free</div>
+        <div class="price-tagline">Start your first protocol</div>
+        <div class="price-amt"><span class="num">$0</span><span class="per">/month</span></div>
+        <ul class="price-feats">
+          <li><span class="ck">✓</span>Track 3 supplements</li>
+          <li><span class="ck">✓</span>Basic reorder reminders</li>
+          <li><span class="ck">✓</span>2 free protocols from the library</li>
+        </ul>
+        <a href="#tracker" class="btn btn-ghost btn-block">Start Free</a>
+      </div>
+      <div class="price-card featured reveal d2">
+        <div class="popular-badge">Most Popular</div>
+        <div class="price-name">Protocol Pro</div>
+        <div class="price-tagline">Follow your protocol</div>
+        <div class="price-amt"><span class="num">$15</span><span class="per">/month</span></div>
+        <ul class="price-feats">
+          <li><span class="ck">✓</span>Unlimited supplement tracking</li>
+          <li><span class="ck">✓</span>Full protocol library</li>
+          <li><span class="ck">✓</span>Best-price retailer comparison</li>
+          <li><span class="ck">✓</span>Priority reorder alerts</li>
+        </ul>
+        <a href="#tracker" class="btn btn-primary btn-block">Start Protocol</a>
+      </div>
+      <div class="price-card reveal d3">
+        <div class="price-name">Protocol Coach</div>
+        <div class="price-tagline">Perfect your protocol</div>
+        <div class="price-amt"><span class="num">$39</span><span class="per">/month</span></div>
+        <ul class="price-feats">
+          <li><span class="ck">✓</span>Everything in Pro</li>
+          <li><span class="ck">✓</span>Async coach chat</li>
+          <li><span class="ck">✓</span>Personalised stack review</li>
+          <li><span class="ck">✓</span>Monthly 1:1 check-in call</li>
+        </ul>
+        <a href="#coaches" class="btn btn-ghost btn-block">Get a Coach</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. TESTIMONIALS ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="testi-grid">
+      <div class="testi-card reveal d1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I used to run out of creatine every 6 weeks. Haven't missed a dose since I started following my Protocol."</p>
+        <div class="testi-person"><div class="testi-avatar">JL</div><div class="testi-meta"><b>James L.</b><span>Competitive Cyclist</span></div></div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I send the protocol library to every new client. It's the clearest supplement resource I've found."</p>
+        <div class="testi-person"><div class="testi-avatar">SR</div><div class="testi-meta"><b>Sarah R.</b><span>Personal Trainer</span></div></div>
+      </div>
+      <div class="testi-card reveal d3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Set up my protocol in 10 minutes. Now I just get the reminder, click reorder, done."</p>
+        <div class="testi-person"><div class="testi-avatar">MT</div><div class="testi-meta"><b>Marcus T.</b><span>Software Engineer</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. FINAL CTA ============ -->
+<section class="section" style="padding-top:0">
+  <div class="final-cta reveal">
+    <h2>What's in your <span class="accent">protocol?</span></h2>
+    <p>Join the beta. Free to start. Built for people who take their health seriously.</p>
+    <a href="#tracker" class="btn btn-primary">Build My Protocol →</a>
+    <div class="final-note">Currently in beta — launching in Australia 2025</div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 10. FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Protocol<span class="logo-dot"></span></div>
+        <p class="footer-tag">Your stack. Your system. Your Protocol.</p>
+      </div>
+      <nav class="footer-links">
+        <a href="#top">About</a>
+        <a href="#library">The Library</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#coaches">Coaches</a>
+        <a href="#how">Blog</a>
+        <a href="#top">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">Protocol may earn commissions from retailer links at no extra cost to you.</p>
+      <p class="footer-copy">© 2025 Protocol Health Pty Ltd</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Toast + Modal mounts ============ -->
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">Reorder</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    </div>
+    <p class="modal-sub" id="modalSub"></p>
+    <div class="price-list" id="modalPriceList"></div>
+    <button class="btn btn-primary btn-block" id="modalConfirm">Confirm reorder</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   PROTOCOL — interactive demo logic
+   ========================================================= */
+(function(){
+  "use strict";
+
+  /* ---------- Retailer catalogue ---------- */
+  const RETAILERS = [
+    {key:"mr",  name:"Mr Supplement",      mark:"MS"},
+    {key:"es",  name:"Elite Supps",        mark:"ES"},
+    {key:"nw",  name:"Nutrition Warehouse",mark:"NW"},
+    {key:"sm",  name:"Supplement Mart",    mark:"SM"},
+    {key:"cw",  name:"Chemist Warehouse",  mark:"CW"},
+    {key:"ih",  name:"iHerb",              mark:"iH"}
+  ];
+
+  /* ---------- Supplement repository (sourced from partner stores) ---------- */
+  // servings = doses per pack; daily = doses consumed per day
+  const CATALOGUE = [
+    {id:"creatine",  name:"Creatine Monohydrate", brand:"Bulk Nutrients", icon:"💪", cat:"Performance", serving:"5g daily", servings:60, daily:1, prices:{mr:39.95,es:34.95,nw:37.90,sm:36.50,cw:42.00,ih:38.20}},
+    {id:"mag",       name:"Magnesium Glycinate",  brand:"Thorne",         icon:"🌙", cat:"Sleep",       serving:"2 caps nightly", servings:30, daily:1, prices:{mr:32.90,es:31.50,nw:29.90,sm:33.00,cw:34.95,ih:30.40}},
+    {id:"lions",     name:"Lion's Mane Extract",  brand:"Teelixir",       icon:"🧠", cat:"Cognition",   serving:"2 caps daily", servings:60, daily:2, prices:{mr:44.95,es:42.00,nw:39.95,sm:41.50,cw:46.00,ih:43.10}},
+    {id:"d3k2",      name:"Vitamin D3 + K2",      brand:"NOW Foods",      icon:"☀️", cat:"Longevity",   serving:"1 cap daily", servings:120, daily:1, prices:{mr:26.95,es:25.50,nw:24.95,sm:27.00,cw:23.90,ih:22.80}},
+    {id:"ashwa",     name:"Ashwagandha KSM-66",   brand:"Switch Nutrition",icon:"🌿",cat:"Sleep",       serving:"1 cap daily", servings:60, daily:1, prices:{mr:34.95,es:33.00,nw:31.90,sm:35.00,cw:36.50,ih:32.20}},
+    {id:"ltheanine", name:"L-Theanine 200mg",     brand:"NOW Foods",      icon:"🍵", cat:"Cognition",   serving:"1 cap daily", servings:90, daily:1, prices:{mr:24.95,es:23.50,nw:22.90,sm:25.00,cw:26.00,ih:21.40}},
+    {id:"alphagpc",  name:"Alpha GPC 300mg",      brand:"Double Wood",    icon:"⚡", cat:"Cognition",   serving:"1 cap daily", servings:60, daily:1, prices:{mr:49.95,es:47.00,nw:45.90,sm:48.00,cw:52.00,ih:44.30}},
+    {id:"tyrosine",  name:"L-Tyrosine 500mg",     brand:"Bulk Nutrients", icon:"🔬", cat:"Cognition",   serving:"2 caps AM", servings:60, daily:2, prices:{mr:27.95,es:26.00,nw:24.90,sm:28.00,cw:29.50,ih:25.10}},
+    {id:"beta",      name:"Beta-Alanine",         brand:"Optimum Nutrition",icon:"🔥",cat:"Performance",serving:"3g pre-workout", servings:50, daily:1, prices:{mr:36.95,es:34.00,nw:32.90,sm:35.50,cw:38.00,ih:33.20}},
+    {id:"tart",      name:"Tart Cherry Extract",  brand:"Herbs of Gold",  icon:"🍒", cat:"Performance", serving:"2 caps daily", servings:60, daily:2, prices:{mr:33.95,es:31.50,nw:29.90,sm:32.00,cw:34.50,ih:30.80}},
+    {id:"omega",     name:"Omega-3 Fish Oil",     brand:"Nordic Naturals",icon:"🐟", cat:"Longevity",   serving:"2 caps daily", servings:120, daily:2, prices:{mr:42.95,es:40.00,nw:38.90,sm:41.00,cw:44.00,ih:36.50}},
+    {id:"zinc",      name:"Zinc Picolinate",      brand:"Thorne",         icon:"🛡️", cat:"Longevity",   serving:"1 cap daily", servings:60, daily:1, prices:{mr:21.95,es:20.50,nw:19.90,sm:22.00,cw:18.95,ih:17.80}},
+    {id:"creatinehcl",name:"Creatine HCL",        brand:"ATP Science",    icon:"💧", cat:"Performance", serving:"3g daily", servings:90, daily:1, prices:{mr:44.95,es:42.50,nw:41.90,sm:43.00,cw:46.50,ih:40.20}},
+    {id:"melatonin", name:"Melatonin 3mg",        brand:"Herbs of Gold",  icon:"😴", cat:"Sleep",       serving:"1 tab nightly", servings:60, daily:1, prices:{mr:18.95,es:17.50,nw:16.90,sm:19.00,cw:15.95,ih:16.20}},
+    {id:"collagen",  name:"Collagen Peptides",    brand:"Bega",           icon:"✨", cat:"Longevity",   serving:"1 scoop daily", servings:30, daily:1, prices:{mr:49.95,es:47.00,nw:44.90,sm:46.50,cw:51.00,ih:45.30}},
+    {id:"caffltheanine",name:"Caffeine + L-Theanine",brand:"Double Wood",icon:"☕", cat:"Cognition",   serving:"1 cap AM", servings:120, daily:1, prices:{mr:29.95,es:27.50,nw:26.90,sm:28.50,cw:31.00,ih:25.40}}
+  ];
+
+  const CATEGORIES = ["All","Sleep","Cognition","Performance","Longevity"];
+
+  /* ---------- User's active protocol (seeded) ---------- */
+  // pctRemaining = fraction of pack remaining (drives days-left)
+  let PROTOCOL = [
+    {id:"creatine",  pct:0.60, addedTag:"Performance"},
+    {id:"mag",       pct:0.20, addedTag:"Sleep"},
+    {id:"lions",     pct:0.08, addedTag:"Cognition"},
+    {id:"d3k2",      pct:0.82, addedTag:"Longevity"}
+  ];
+
+  /* ---------- Helpers ---------- */
+  const $ = (s,el=document)=>el.querySelector(s);
+  const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
+  const byId = id => CATALOGUE.find(c=>c.id===id);
+  const fmt = n => "$"+n.toFixed(2);
+
+  function cheapest(supp){
+    let best=null;
+    RETAILERS.forEach(r=>{
+      const p=supp.prices[r.key];
+      if(p!=null && (best===null || p<best.price)) best={retailer:r, price:p};
+    });
+    return best;
+  }
+  function daysLeft(item){
+    const s=byId(item.id);
+    const totalDays = s.servings / s.daily;
+    return Math.max(0, Math.round(totalDays * item.pct));
+  }
+  function statusClass(d){ return d<=3?"crit":(d<7?"low":"ok"); }
+  function monthlyCost(item){
+    const s=byId(item.id);
+    const best=cheapest(s);
+    const daysPerPack = s.servings / s.daily;
+    return best.price * (30/daysPerPack);
+  }
+
+  /* ---------- Toast ---------- */
+  function toast(title, sub, icon){
+    const wrap=$("#toastWrap");
+    const t=document.createElement("div");
+    t.className="toast";
+    t.innerHTML='<div class="ti">'+(icon||"✓")+'</div><div class="tt"><b>'+title+'</b><span>'+sub+'</span></div>';
+    wrap.appendChild(t);
+    setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),350);},2600);
+  }
+
+  /* ---------- Render tracker ---------- */
+  function renderTracker(animateId){
+    const list=$("#protocolList");
+    list.innerHTML="";
+    let lowCount=0, spend=0;
+    PROTOCOL.forEach(item=>{
+      const s=byId(item.id);
+      const d=daysLeft(item);
+      const cls=statusClass(d);
+      if(d<7) lowCount++;
+      spend += monthlyCost(item);
+      const best=cheapest(s);
+      const pctWidth=Math.max(4,Math.round(item.pct*100));
+
+      const row=document.createElement("div");
+      row.className="supp-row"+(animateId===item.id?" added":"");
+      row.innerHTML=
+        '<div class="supp-ico">'+s.icon+'</div>'+
+        '<div class="supp-main">'+
+          '<div class="supp-name">'+s.name+' <span class="supp-tag">'+s.cat+'</span></div>'+
+          '<div class="supp-dose">'+s.serving+' · '+s.brand+'</div>'+
+          '<div class="supp-progress">'+
+            '<div class="supp-bar"><i class="'+(cls==="ok"?"":cls)+'" style="width:'+pctWidth+'%"></i></div>'+
+            '<div class="supp-daysleft '+cls+'">'+d+' days left</div>'+
+          '</div>'+
+          '<div class="supp-next">⏱ Next dose in <b data-next>—</b></div>'+
+        '</div>'+
+        '<div class="supp-right">'+
+          '<div class="supp-price">from <b>'+fmt(best.price)+'</b></div>'+
+          '<button class="supp-reorder" data-reorder="'+item.id+'">'+(d<7?'⚠ Reorder':'Reorder')+' ↻</button>'+
+          '<button class="supp-remove" data-remove="'+item.id+'" title="Remove">×</button>'+
+        '</div>';
+      list.appendChild(row);
+    });
+    $("#suppCount").textContent=PROTOCOL.length;
+    $("#statActive").textContent=PROTOCOL.length;
+    $("#statLow").textContent=lowCount;
+    $("#statSpend").textContent="$"+Math.round(spend);
+
+    // wire buttons
+    $$('[data-reorder]',list).forEach(b=>b.addEventListener("click",()=>openReorder(b.dataset.reorder)));
+    $$('[data-remove]',list).forEach(b=>b.addEventListener("click",()=>removeFromProtocol(b.dataset.remove)));
+    // paint countdowns immediately so timers never flash a placeholder
+    tickCountdowns();
+  }
+
+  /* ---------- Live "next dose" countdown ---------- */
+  // Each supplement gets a deterministic next-dose target in the next 24h.
+  const doseTargets={};
+  function seedDoseTargets(){
+    const now=Date.now();
+    PROTOCOL.forEach((item,i)=>{
+      if(!doseTargets[item.id]){
+        // stagger targets across the day for visual variety
+        const hrs = 2 + (i*3.37 % 16) + Math.random()*1.5;
+        doseTargets[item.id]= now + hrs*3600*1000;
+      }
+    });
+  }
+  function tickCountdowns(){
+    const now=Date.now();
+    const rows=$$("#protocolList .supp-row");
+    rows.forEach((row,i)=>{
+      const item=PROTOCOL[i];
+      if(!item) return;
+      let target=doseTargets[item.id];
+      if(target==null || target<=now){
+        // roll to next day's dose
+        doseTargets[item.id]= now + (6+ (i*2))*3600*1000;
+        target=doseTargets[item.id];
+      }
+      let diff=Math.max(0,target-now);
+      const h=Math.floor(diff/3600000);
+      const m=Math.floor((diff%3600000)/60000);
+      const sec=Math.floor((diff%60000)/1000);
+      const el=$("[data-next]",row);
+      if(el) el.textContent= String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+    });
+  }
+
+  /* ---------- Slow live supply drain (demo realism) ---------- */
+  function drainSupply(){
+    // very small decrement so bars visibly shift over time
+    let changed=false;
+    PROTOCOL.forEach(item=>{
+      const before=daysLeft(item);
+      item.pct=Math.max(0, item.pct-0.0008);
+      if(daysLeft(item)!==before) changed=true;
+    });
+    if(changed) renderTracker();
+  }
+
+  /* ---------- Reorder modal ---------- */
+  let pendingReorder=null;
+  function openReorder(id){
+    const s=byId(id);
+    pendingReorder=id;
+    $("#modalTitle").textContent="Reorder "+s.name;
+    $("#modalSub").textContent="Live prices across Protocol's partner retailers — cheapest is selected automatically.";
+    const best=cheapest(s);
+    const sorted=RETAILERS.slice().filter(r=>s.prices[r.key]!=null).sort((a,b)=>s.prices[a.key]-s.prices[b.key]);
+    const listEl=$("#modalPriceList");
+    listEl.innerHTML="";
+    sorted.forEach((r,idx)=>{
+      const isBest=idx===0;
+      const opt=document.createElement("div");
+      opt.className="price-opt"+(isBest?" best":"");
+      opt.innerHTML=
+        '<div class="ret-name"><span class="ret-mark">'+r.mark+'</span>'+r.name+(isBest?'<span class="best-flag">Best price</span>':'')+'</div>'+
+        '<div class="ret-price">'+fmt(s.prices[r.key])+'</div>';
+      listEl.appendChild(opt);
+    });
+    $("#modalConfirm").textContent="Reorder from "+best.retailer.name+" · "+fmt(best.price);
+    $("#modalOverlay").classList.add("open");
+  }
+  function closeModal(){ $("#modalOverlay").classList.remove("open"); pendingReorder=null; }
+  function confirmReorder(){
+    if(!pendingReorder) return;
+    const s=byId(pendingReorder);
+    const item=PROTOCOL.find(p=>p.id===pendingReorder);
+    if(item){ item.pct=1; } // topped up
+    delete doseTargets[pendingReorder];
+    closeModal();
+    renderTracker();
+    seedDoseTargets();
+    toast("Reorder placed","Supply topped up — "+s.name+" back to 100%","↻");
+  }
+
+  /* ---------- Add / remove protocol ---------- */
+  function addToProtocol(id){
+    if(PROTOCOL.some(p=>p.id===id)){
+      toast("Already in your protocol",byId(id).name+" is already being tracked","ℹ");
+      return;
+    }
+    PROTOCOL.push({id:id, pct:1});
+    seedDoseTargets();
+    renderTracker(id);
+    renderDB();
+    toast("Added to your protocol",byId(id).name+" is now tracking automatically","➕");
+    // gently scroll the tracker into view on smaller screens
+    if(window.innerWidth<980){ $("#tracker").scrollIntoView({behavior:"smooth"}); }
+  }
+  function removeFromProtocol(id){
+    PROTOCOL=PROTOCOL.filter(p=>p.id!==id);
+    renderTracker();
+    renderDB();
+    toast("Removed from protocol",byId(id).name+" is no longer tracked","–");
+  }
+
+  /* ---------- Render supplement database ---------- */
+  let activeCat="All", searchTerm="";
+  function renderFilters(){
+    const wrap=$("#dbFilters");
+    wrap.innerHTML="";
+    CATEGORIES.forEach(c=>{
+      const b=document.createElement("button");
+      b.className="chip"+(c===activeCat?" active":"");
+      b.textContent=c;
+      b.addEventListener("click",()=>{activeCat=c;renderFilters();renderDB();});
+      wrap.appendChild(b);
+    });
+  }
+  function renderDB(){
+    const grid=$("#dbGrid");
+    grid.innerHTML="";
+    const term=searchTerm.trim().toLowerCase();
+    const results=CATALOGUE.filter(s=>{
+      const matchCat = activeCat==="All" || s.cat===activeCat;
+      const matchTerm = !term || (s.name+" "+s.brand+" "+s.cat).toLowerCase().includes(term);
+      return matchCat && matchTerm;
+    });
+    if(results.length===0){
+      grid.innerHTML='<div class="db-empty">No supplements match "<b>'+searchTerm+'</b>". Try another search.</div>';
+      return;
+    }
+    results.forEach(s=>{
+      const best=cheapest(s);
+      const inProto=PROTOCOL.some(p=>p.id===s.id);
+      const card=document.createElement("div");
+      card.className="db-card";
+      card.innerHTML=
+        '<div class="db-card-top"><div class="db-ico">'+s.icon+'</div><div><h4>'+s.name+'</h4><div class="db-brand">'+s.brand+'</div></div></div>'+
+        '<div class="db-meta"><span>'+s.cat+'</span><span>'+s.serving+'</span><span>'+s.servings+' servings</span></div>'+
+        '<div class="db-price-row">'+
+          '<div class="db-price"><div class="from">from</div><div class="amt">'+fmt(best.price)+'</div><div class="ret">'+best.retailer.name+'</div></div>'+
+          '<button class="db-add'+(inProto?' in-protocol':'')+'" data-add="'+s.id+'">'+(inProto?'✓ In protocol':'Add to protocol +')+'</button>'+
+        '</div>';
+      grid.appendChild(card);
+    });
+    $$('[data-add]',grid).forEach(b=>b.addEventListener("click",()=>addToProtocol(b.dataset.add)));
+  }
+
+  /* ---------- Render library cards ---------- */
+  const LIBRARY=[
+    {name:"Deep Sleep Protocol", tag:"Recovery", tagCls:"goal-recovery", supps:["Magnesium Glycinate","Ashwagandha","L-Theanine"], ids:["mag","ashwa","ltheanine"], desc:"Optimise sleep architecture and wake up restored.", cost:84},
+    {name:"Focus & Flow Protocol", tag:"Cognition", tagCls:"goal-cognition", supps:["Lion's Mane","Alpha GPC","L-Tyrosine"], ids:["lions","alphagpc","tyrosine"], desc:"Sharpen focus and sustain deep work for hours.", cost:118},
+    {name:"Athletic Recovery Protocol", tag:"Performance", tagCls:"goal-performance", supps:["Creatine","Beta-Alanine","Tart Cherry"], ids:["creatine","beta","tart"], desc:"Reduce soreness, rebuild faster, perform harder.", cost:99}
+  ];
+  function renderLibrary(){
+    const grid=$("#libGrid");
+    grid.innerHTML="";
+    LIBRARY.forEach((p,i)=>{
+      const card=document.createElement("div");
+      card.className="lib-card reveal d"+((i%3)+1);
+      card.innerHTML=
+        '<div class="lib-top"><h3>'+p.name+'</h3><span class="goal-tag '+p.tagCls+'">'+p.tag+'</span></div>'+
+        '<div class="lib-supps">'+p.supps.map(s=>'<div class="lib-supp"><span class="b"></span>'+s+'</div>').join("")+'</div>'+
+        '<p class="lib-desc">'+p.desc+'</p>'+
+        '<div class="lib-foot"><div class="lib-cost">~<b>$'+p.cost+'</b>/mo</div><button class="lib-add" data-stack="'+i+'">Add to my protocol →</button></div>';
+      grid.appendChild(card);
+    });
+    $$('[data-stack]',grid).forEach(b=>b.addEventListener("click",()=>{
+      const p=LIBRARY[+b.dataset.stack];
+      let added=0;
+      p.ids.forEach(id=>{ if(!PROTOCOL.some(x=>x.id===id)){ PROTOCOL.push({id:id,pct:1}); added++; } });
+      seedDoseTargets();
+      renderTracker();
+      renderDB();
+      toast(p.name+" added", added>0? added+" supplements added to your protocol" : "All items already in your protocol","🧬");
+      if(window.innerWidth<980){ $("#tracker").scrollIntoView({behavior:"smooth"}); }
+    }));
+  }
+
+  /* ---------- Partner logo bar ---------- */
+  function renderLogos(){
+    const track=$("#logoTrack");
+    const tiles=RETAILERS.map(r=>
+      '<div class="logo-tile"><div class="logo-mark">'+r.mark+'</div><div class="logo-name">'+r.name+'<small>Verified partner</small></div></div>'
+    ).join("");
+    track.innerHTML=tiles+tiles; // duplicate for seamless loop
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  function initReveal(){
+    const els=$$(".reveal");
+    if(!("IntersectionObserver" in window)){ els.forEach(e=>e.classList.add("in")); return; }
+    const io=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    },{threshold:0.12,rootMargin:"0px 0px -40px 0px"});
+    els.forEach(e=>io.observe(e));
+  }
+
+  /* ---------- Nav behaviour ---------- */
+  function initNav(){
+    const nav=$("#nav");
+    const onScroll=()=>{ nav.classList.toggle("scrolled", window.scrollY>20); };
+    window.addEventListener("scroll",onScroll,{passive:true});
+    onScroll();
+    const toggle=$("#navToggle"), links=$("#navLinks");
+    toggle.addEventListener("click",()=>links.classList.toggle("open"));
+    $$('a',links).forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
+  }
+
+  /* ---------- Wire modal ---------- */
+  function initModal(){
+    $("#modalClose").addEventListener("click",closeModal);
+    $("#modalConfirm").addEventListener("click",confirmReorder);
+    $("#modalOverlay").addEventListener("click",(e)=>{ if(e.target.id==="modalOverlay") closeModal(); });
+    document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") closeModal(); });
+  }
+
+  /* ---------- Search ---------- */
+  function initSearch(){
+    $("#dbSearch").addEventListener("input",(e)=>{ searchTerm=e.target.value; renderDB(); });
+  }
+
+  /* ---------- Boot ---------- */
+  function boot(){
+    renderLogos();
+    renderFilters();
+    renderDB();
+    renderLibrary();
+    seedDoseTargets();
+    renderTracker();
+    initReveal();
+    initNav();
+    initModal();
+    initSearch();
+    // live loops
+    tickCountdowns();
+    setInterval(tickCountdowns,1000);
+    setInterval(drainSupply,4000);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
